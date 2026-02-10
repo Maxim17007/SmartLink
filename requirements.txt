@@ -1,0 +1,7 @@
+telethon
+sqlalchemy
+pyyaml
+python-socks[asyncio]
+PySocks
+cryptg
+click

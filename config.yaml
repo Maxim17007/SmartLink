@@ -1,0 +1,23 @@
+telegram:
+  api_id: 1234567 # YOUR_API_ID
+  api_hash: "your_api_hash" # YOUR_API_HASH
+  phone: "+1234567890" # YOUR_PHONE_NUMBER
+
+proxy:
+  enabled: false
+  type: "socks5"
+  addr: "127.0.0.1"
+  port: 1080
+  username: ""
+  password: ""
+
+messages:
+  step1: "Привіт"
+  step2: "Ти криптою займаєшся?"
+  step3: "Підпишись будь ласка на мій канал."
+
+settings:
+  min_delay: 5
+  max_delay: 15
+  db_path: "telegram_auto/data/bot_data.db"
+  session_path: "telegram_auto/data/sessions/bot_session"
