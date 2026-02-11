@@ -1,18 +1,28 @@
-from sqlalchemy import create_engine, Column, Integer, String, DateTime
+from sqlalchemy import create_engine, Column, Integer, String, DateTime, ForeignKey
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
-import datetime
+from datetime import datetime, UTC
 
 Base = declarative_base()
+
+class Account(Base):
+    __tablename__ = 'accounts'
+
+    phone = Column(String, primary_key=True)
+    status = Column(String, default='active') # active, restricted, banned
+    error_message = Column(String)
+    last_used = Column(DateTime)
 
 class UserProgress(Base):
     __tablename__ = 'user_progress'
 
     id = Column(Integer, primary_key=True)
     user_id = Column(String, unique=True, index=True)
-    username = Column(String)
-    step = Column(Integer, default=0) # 0: not started, 1: sent msg 1, 2: sent msg 2, 3: sent msg 3 (done)
-    last_updated = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow)
+    username = Column(String, index=True)
+    step = Column(Integer, default=0)
+    account_phone = Column(String, ForeignKey('accounts.phone'), nullable=True)
+    status = Column(String, default='pending') # pending, in_progress, replied, completed, failed
+    last_updated = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC))
 
 def get_engine(db_path):
     return create_engine(f'sqlite:///{db_path}')

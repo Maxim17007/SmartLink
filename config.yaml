@@ -1,23 +1,26 @@
-telegram:
-  api_id: 1234567 # YOUR_API_ID
-  api_hash: "your_api_hash" # YOUR_API_HASH
-  phone: "+1234567890" # YOUR_PHONE_NUMBER
-
-proxy:
-  enabled: false
-  type: "socks5"
-  addr: "127.0.0.1"
-  port: 1080
-  username: ""
-  password: ""
+accounts:
+  - phone: "+1234567890"
+    api_id: 1234567
+    api_hash: "your_api_hash"
+    proxy:
+      enabled: false
+      type: "socks5"
+      addr: "127.0.0.1"
+      port: 1080
+      username: ""
+      password: ""
 
 messages:
-  step1: "Привіт"
-  step2: "Ти криптою займаєшся?"
-  step3: "Підпишись будь ласка на мій канал."
+  - text: "Привіт"
+  - text: "Ти займаєшся трейдингом?"
+    wait_for_reply: true
+  - text: "У мене така прохання до тебе, я власник каналу [посилання]\nБудую спільноту трейдерів, хочу тебе запросити"
+    delay: 180 # 3 minute delay after reply
 
 settings:
-  min_delay: 5
-  max_delay: 15
+  min_user_delay: 300 # 5 minutes between new users
+  max_user_delay: 600
+  min_message_delay: 5
+  max_message_delay: 15
   db_path: "telegram_auto/data/bot_data.db"
-  session_path: "telegram_auto/data/sessions/bot_session"
+  session_dir: "telegram_auto/data/sessions/"

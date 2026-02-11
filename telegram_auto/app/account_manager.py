@@ -1,9 +1,9 @@
 from telethon import TelegramClient
 import socks
+import os
 
-def get_client(config):
-    tg_config = config['telegram']
-    proxy_config = config['proxy']
+def get_client(account_config, settings):
+    proxy_config = account_config.get('proxy', {})
 
     proxy = None
     if proxy_config.get('enabled'):
@@ -20,10 +20,15 @@ def get_client(config):
             proxy_config.get('password')
         )
 
+    session_path = os.path.join(
+        settings['session_dir'],
+        f"session_{account_config['phone'].replace('+', '')}"
+    )
+
     client = TelegramClient(
-        config['settings']['session_path'],
-        tg_config['api_id'],
-        tg_config['api_hash'],
+        session_path,
+        account_config['api_id'],
+        account_config['api_hash'],
         proxy=proxy
     )
 
