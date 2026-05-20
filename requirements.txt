@@ -6,6 +6,5 @@ PySocks
 cryptg
 click
 aiogram
-fastapi
-uvicorn[standard]
 aiosqlite
+aiofiles
