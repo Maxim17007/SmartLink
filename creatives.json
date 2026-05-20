@@ -1,0 +1,10 @@
+{
+  "delay_seconds": 5,
+  "active": true,
+  "creatives": [
+    {
+      "id": 1,
+      "text": "Test"
+    }
+  ]
+}
