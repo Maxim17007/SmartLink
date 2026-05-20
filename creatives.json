@@ -1,0 +1,14 @@
+{
+  "delay_seconds": 5,
+  "active": true,
+  "creatives": [
+    {
+      "id": 1,
+      "text": "Welcome message! Glad you want to join our channel.",
+      "photo": null,
+      "buttons": [
+        { "text": "Join Channel", "url": "https://t.me/example" }
+      ]
+    }
+  ]
+}
