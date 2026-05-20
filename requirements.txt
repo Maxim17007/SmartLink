@@ -5,3 +5,4 @@ python-socks[asyncio]
 PySocks
 cryptg
 click
+aiogram
